@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jayashree Sukumaran — The Work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Tenor+Sans&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1714;
+    --parchment: #f5f0e8;
+    --warm-white: #faf7f2;
+    --gold: #b8924a;
+    --gold-light: #d4b07a;
+    --ash: #6b6560;
+    --deep: #0f0d0b;
+    --line: rgba(184,146,74,0.25);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--warm-white);
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 300;
+    font-size: 18px;
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 200;
+    padding: 28px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .nav-name {
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--parchment);
+    mix-blend-mode: normal;
+  }
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+  .nav-links a {
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.7);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── IMAGE UPLOAD SYSTEM ── */
+  .img-zone {
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .img-zone input[type="file"] { display: none; }
+
+  .img-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    z-index: 4;
+    transition: opacity 0.3s, background 0.3s;
+    border: 1px dashed rgba(184,146,74,0.35);
+  }
+  .img-zone.has-image .img-placeholder {
+    opacity: 0;
+    border-color: transparent;
+  }
+  .img-zone.has-image:hover .img-placeholder {
+    opacity: 1;
+    background: rgba(0,0,0,0.45);
+    border-color: rgba(184,146,74,0.5);
+  }
+  .upload-icon {
+    width: 44px; height: 44px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.6;
+  }
+  .upload-icon svg {
+    width: 18px; height: 18px;
+    fill: none; stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .upload-label {
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    opacity: 0.55;
+  }
+  .img-preview {
+    position: absolute;
+    inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    z-index: 2;
+    opacity: 0;
+    transition: opacity 0.7s ease;
+  }
+  .img-preview.loaded { opacity: 1; }
+
+  /* HERO */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Hero left = full image zone */
+  .hero-left {
+    position: relative;
+    min-height: 100vh;
+    background: var(--deep);
+    overflow: hidden;
+  }
+  .hero-left .img-zone {
+    position: absolute;
+    inset: 0;
+  }
+  .hero-left .img-placeholder { color: var(--parchment); }
+  /* dark overlay so text stays readable over any photo */
+  .hero-left-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(15,13,11,0.82) 0%, rgba(15,13,11,0.45) 100%);
+    z-index: 3;
+    pointer-events: none;
+  }
+  .hero-left-content {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    z-index: 5;
+    padding: 80px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .hero-eyebrow {
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 11px; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 32px;
+    opacity: 0; animation: fadeUp 1s ease 0.3s forwards;
+  }
+  .hero-title {
+    font-size: clamp(48px, 5.5vw, 78px);
+    font-weight: 300; line-height: 1.05;
+    color: var(--parchment); margin-bottom: 40px;
+    opacity: 0; animation: fadeUp 1s ease 0.5s forwards;
+  }
+  .hero-title em { font-style: italic; color: var(--gold-light); }
+  .hero-line {
+    width: 48px; height: 1px;
+    background: var(--gold); margin-bottom: 28px;
+    opacity: 0; animation: fadeUp 1s ease 0.7s forwards;
+  }
+  .hero-sub {
+    font-size: 17px; color: rgba(245,240,232,0.6);
+    max-width: 380px; line-height: 1.9;
+    opacity: 0; animation: fadeUp 1s ease 0.9s forwards;
+  }
+  .scroll-indicator {
+    position: absolute; bottom: 48px; left: 60px;
+    display: flex; align-items: center; gap: 16px;
+    opacity: 0; animation: fadeUp 1s ease 1.4s forwards;
+  }
+  .scroll-indicator span {
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 10px; letter-spacing: 0.25em;
+    text-transform: uppercase; color: rgba(245,240,232,0.35);
+  }
+  .scroll-line {
+    width: 40px; height: 1px;
+    background: rgba(245,240,232,0.2);
+    position: relative; overflow: hidden;
+  }
+  .scroll-line::after {
+    content: ''; position: absolute; left: -100%; top: 0;
+    width: 100%; height: 100%; background: var(--gold);
+    animation: slideLine 2s ease infinite;
+  }
+
+  .hero-right {
+    background: var(--parchment);
+    display: flex; flex-direction: column;
+    justify-content: center;
+    padding: 120px 80px 80px 80px;
+    position: relative;
+  }
+  .hero-right::before {
+    content: '"'; position: absolute;
+    top: 100px; left: 60px;
+    font-size: 200px; line-height: 1;
+    color: var(--gold); opacity: 0.08;
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .hero-quote {
+    font-size: clamp(22px, 2.5vw, 32px);
+    font-style: italic; font-weight: 300;
+    line-height: 1.6; color: var(--ink); margin-bottom: 40px;
+    opacity: 0; animation: fadeUp 1s ease 1.1s forwards;
+  }
+  .hero-quote-attr {
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 11px; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--gold);
+    opacity: 0; animation: fadeUp 1s ease 1.3s forwards;
+  }
+
+  /* TRUTH */
+  .truth {
+    padding: 160px 60px; background: var(--warm-white);
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 120px; align-items: start;
+  }
+  .truth-left { position: sticky; top: 120px; }
+  .section-label {
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 10px; letter-spacing: 0.3em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 40px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .section-label::before {
+    content: ''; display: inline-block;
+    width: 24px; height: 1px; background: var(--gold);
+  }
+  .truth-heading {
+    font-size: clamp(36px, 4vw, 54px);
+    font-weight: 300; line-height: 1.15; color: var(--ink); margin-bottom: 40px;
+  }
+  .truth-heading em { font-style: italic; color: var(--gold); }
+  .truth-body { font-size: 18px; color: var(--ash); line-height: 1.9; margin-bottom: 24px; }
+  .truth-card {
+    border-top: 1px solid var(--line); padding: 48px 0;
+    opacity: 0.4; transition: opacity 0.4s;
+  }
+  .truth-card:hover { opacity: 1; }
+  .truth-card:last-child { border-bottom: 1px solid var(--line); }
+  .truth-card-num { font-family: 'Tenor Sans', sans-serif; font-size: 10px; letter-spacing: 0.2em; color: var(--gold); margin-bottom: 20px; }
+  .truth-card-title { font-size: 24px; font-weight: 400; line-height: 1.3; color: var(--ink); margin-bottom: 16px; }
+  .truth-card-text { font-size: 16px; color: var(--ash); line-height: 1.9; }
+
+  /* NOT SECTION */
+  .not-section { background: var(--deep); padding: 160px 60px; position: relative; overflow: hidden; }
+  .not-section::before {
+    content: ''; position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    width: 800px; height: 800px;
+    background: radial-gradient(circle, rgba(184,146,74,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .not-inner { max-width: 900px; margin: 0 auto; text-align: center; }
+  .not-label { font-family: 'Tenor Sans', sans-serif; font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 60px; }
+  .not-heading { font-size: clamp(38px, 5vw, 68px); font-weight: 300; line-height: 1.1; color: var(--parchment); margin-bottom: 80px; }
+  .not-heading em { font-style: italic; color: var(--gold-light); }
+  .not-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px; background: var(--line); margin-bottom: 80px; }
+  .not-item { background: var(--deep); padding: 48px 40px; text-align: left; transition: background 0.3s; }
+  .not-item:hover { background: rgba(184,146,74,0.06); }
+  .not-x { font-family: 'Tenor Sans', sans-serif; font-size: 10px; color: var(--gold); letter-spacing: 0.15em; margin-bottom: 16px; }
+  .not-item-text { font-size: 18px; color: rgba(245,240,232,0.55); line-height: 1.7; }
+  .not-instead { font-size: clamp(20px, 2.5vw, 28px); font-style: italic; color: var(--parchment); line-height: 1.6; max-width: 700px; margin: 0 auto; }
+
+  /* WORK */
+  .work-section { padding: 160px 60px; background: var(--parchment); }
+  .work-inner { max-width: 1100px; margin: 0 auto; }
+  .work-top { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-bottom: 120px; align-items: end; }
+  .work-heading { font-size: clamp(42px, 5vw, 68px); font-weight: 300; line-height: 1.1; color: var(--ink); }
+  .work-heading em { font-style: italic; color: var(--gold); display: block; }
+  .work-intro { font-size: 19px; color: var(--ash); line-height: 1.9; }
+  .phases { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; background: rgba(184,146,74,0.2); }
+  .phase { background: var(--parchment); padding: 56px 40px; transition: background 0.4s; }
+  .phase:hover { background: var(--warm-white); }
+  .phase-num { font-family: 'Tenor Sans', sans-serif; font-size: 52px; color: rgba(184,146,74,0.15); line-height: 1; margin-bottom: 24px; }
+  .phase-title { font-size: 20px; font-weight: 400; color: var(--ink); margin-bottom: 20px; line-height: 1.3; }
+  .phase-text { font-size: 15px; color: var(--ash); line-height: 1.85; }
+
+  /* ATMOSPHERE STRIP */
+  .atmosphere-strip {
+    height: 500px; position: relative; overflow: hidden; background: var(--ink);
+  }
+  .atmosphere-strip .img-zone { width: 100%; height: 100%; }
+  .atmosphere-strip .img-placeholder { color: var(--parchment); }
+  .atmosphere-strip .img-preview { filter: brightness(0.55); }
+  .atmosphere-overlay {
+    position: absolute; inset: 0; z-index: 3; pointer-events: none;
+    background: linear-gradient(to top, rgba(15,13,11,0.7) 0%, transparent 60%);
+  }
+  .atmosphere-caption {
+    position: absolute; bottom: 56px; left: 60px; right: 60px;
+    z-index: 5; pointer-events: none;
+  }
+  .atmosphere-caption p {
+    font-size: clamp(20px, 3vw, 38px);
+    font-style: italic; font-weight: 300;
+    color: var(--parchment); max-width: 640px; line-height: 1.5;
+  }
+
+  /* FOR SECTION */
+  .for-section { padding: 160px 60px; background: var(--warm-white); }
+  .for-inner { max-width: 1000px; margin: 0 auto; }
+  .for-heading { font-size: clamp(38px, 4.5vw, 60px); font-weight: 300; line-height: 1.15; color: var(--ink); margin-bottom: 80px; max-width: 700px; }
+  .for-heading em { font-style: italic; color: var(--gold); }
+  .for-items { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  .for-item { border-top: 1px solid var(--line); padding: 48px 60px 48px 0; display: grid; grid-template-columns: 24px 1fr; gap: 24px; align-items: start; }
+  .for-item:nth-child(odd) { padding-right: 80px; border-right: 1px solid var(--line); }
+  .for-item:nth-child(even) { padding-left: 80px; padding-right: 0; }
+  .for-dot { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; margin-top: 12px; }
+  .for-text { font-size: 18px; color: var(--ink); line-height: 1.7; }
+  .for-text strong { font-weight: 400; display: block; margin-bottom: 8px; }
+  .for-text span { font-size: 16px; color: var(--ash); }
+
+  /* GALLERY */
+  .gallery-section { background: var(--parchment); }
+  .gallery-label-row { padding: 80px 60px 48px; display: flex; align-items: center; justify-content: space-between; }
+  .gallery-hint { font-family: 'Tenor Sans', sans-serif; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ash); opacity: 0.5; }
+  .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--line); }
+  .gallery-cell { aspect-ratio: 4/5; background: var(--parchment); position: relative; overflow: hidden; }
+  .gallery-cell .img-zone { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .gallery-cell .img-placeholder { color: var(--ash); }
+
+  /* QUESTIONS */
+  .questions-section { padding: 160px 60px; background: var(--deep); position: relative; overflow: hidden; }
+  .questions-inner { max-width: 800px; margin: 0 auto; text-align: center; }
+  .q-label { font-family: 'Tenor Sans', sans-serif; font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 60px; }
+  .q-heading { font-size: clamp(30px, 4vw, 50px); font-weight: 300; line-height: 1.2; color: var(--parchment); margin-bottom: 80px; font-style: italic; }
+  .questions-list { list-style: none; display: flex; flex-direction: column; }
+  .question-item {
+    border-top: 1px solid rgba(184,146,74,0.2); padding: 36px 0;
+    font-size: clamp(18px, 2vw, 24px); color: rgba(245,240,232,0.6);
+    font-style: italic; text-align: left;
+    display: grid; grid-template-columns: 48px 1fr; gap: 24px;
+    align-items: center; transition: color 0.3s;
+  }
+  .question-item:last-child { border-bottom: 1px solid rgba(184,146,74,0.2); }
+  .question-item:hover { color: var(--parchment); }
+  .q-mark { font-family: 'Tenor Sans', sans-serif; font-size: 10px; letter-spacing: 0.15em; color: var(--gold); opacity: 0.6; }
+
+  /* ABOUT */
+  .about-section { padding: 160px 60px; background: var(--parchment); display: grid; grid-template-columns: 1fr 1fr; gap: 120px; align-items: center; }
+
+  /* Portrait image zone */
+  .about-portrait-wrap {
+    position: relative;
+  }
+  .about-frame {
+    width: 100%; aspect-ratio: 3/4;
+    background: var(--deep);
+    position: relative; overflow: hidden;
+  }
+  .about-frame .img-zone { position: absolute; inset: 0; }
+  .about-frame .img-placeholder { color: var(--parchment); }
+  .about-frame-quote {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    z-index: 6; pointer-events: none;
+    padding: 48px;
+    background: linear-gradient(to top, rgba(15,13,11,0.85) 0%, transparent 100%);
+  }
+  .about-frame-quote p {
+    font-size: 15px; font-style: italic;
+    color: rgba(245,240,232,0.6); line-height: 1.7;
+  }
+  .about-corner {
+    position: absolute; top: -20px; right: -20px;
+    width: 80px; height: 80px;
+    border-top: 1px solid var(--gold); border-right: 1px solid var(--gold);
+    opacity: 0.4;
+  }
+  .about-corner-bl {
+    position: absolute; bottom: -20px; left: -20px;
+    width: 80px; height: 80px;
+    border-bottom: 1px solid var(--gold); border-left: 1px solid var(--gold);
+    opacity: 0.4;
+  }
+
+  .about-heading { font-size: clamp(36px, 4vw, 52px); font-weight: 300; line-height: 1.15; color: var(--ink); margin-bottom: 40px; }
+  .about-heading em { font-style: italic; color: var(--gold); }
+  .about-body { font-size: 18px; color: var(--ash); line-height: 1.9; margin-bottom: 24px; }
+  .about-body strong { font-weight: 400; color: var(--ink); }
+  .about-credentials { margin-top: 48px; padding-top: 48px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 16px; }
+  .credential { display: flex; gap: 16px; align-items: center; font-family: 'Tenor Sans', sans-serif; font-size: 11px; letter-spacing: 0.1em; color: var(--ash); text-transform: uppercase; }
+  .credential::before { content: ''; display: inline-block; width: 16px; height: 1px; background: var(--gold); flex-shrink: 0; }
+
+  /* HOW */
+  .how-section { padding: 160px 60px; background: var(--warm-white); }
+  .how-inner { max-width: 1000px; margin: 0 auto; }
+  .how-heading { font-size: clamp(38px, 4.5vw, 60px); font-weight: 300; line-height: 1.1; color: var(--ink); margin-bottom: 100px; max-width: 600px; }
+  .how-heading em { font-style: italic; color: var(--gold); display: block; }
+  .how-steps { display: flex; flex-direction: column; }
+  .how-step { display: grid; grid-template-columns: 80px 1fr 1fr; gap: 60px; padding: 60px 0; border-top: 1px solid var(--line); align-items: start; }
+  .how-step:last-child { border-bottom: 1px solid var(--line); }
+  .step-num { font-family: 'Tenor Sans', sans-serif; font-size: 11px; letter-spacing: 0.2em; color: var(--gold); padding-top: 6px; }
+  .step-title { font-size: 24px; font-weight: 400; color: var(--ink); line-height: 1.3; }
+  .step-body { font-size: 16px; color: var(--ash); line-height: 1.9; }
+
+  /* TESTIMONIAL */
+  .testimonial-section { padding: 160px 60px; background: var(--deep); position: relative; overflow: hidden; }
+  .testimonial-section::before { content: ''; position: absolute; bottom: -200px; right: -200px; width: 600px; height: 600px; background: radial-gradient(circle, rgba(184,146,74,0.08) 0%, transparent 70%); }
+  .testimonial-inner { max-width: 800px; margin: 0 auto; text-align: center; }
+  .t-mark { font-size: 80px; line-height: 1; color: var(--gold); opacity: 0.3; margin-bottom: 40px; }
+  .t-quote { font-size: clamp(22px, 2.8vw, 34px); font-style: italic; font-weight: 300; color: var(--parchment); line-height: 1.6; margin-bottom: 48px; }
+  .t-attr { font-family: 'Tenor Sans', sans-serif; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+
+  /* BEGIN */
+  .begin-section { padding: 200px 60px; background: var(--parchment); text-align: center; position: relative; overflow: hidden; }
+  .begin-section::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 600px; height: 600px; border-radius: 50%; border: 1px solid rgba(184,146,74,0.12); }
+  .begin-section::after { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 900px; height: 900px; border-radius: 50%; border: 1px solid rgba(184,146,74,0.06); }
+  .begin-inner { position: relative; z-index: 2; max-width: 700px; margin: 0 auto; }
+  .begin-label { font-family: 'Tenor Sans', sans-serif; font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 48px; }
+  .begin-heading { font-size: clamp(42px, 5.5vw, 76px); font-weight: 300; line-height: 1.05; color: var(--ink); margin-bottom: 40px; }
+  .begin-heading em { font-style: italic; color: var(--gold); display: block; }
+  .begin-body { font-size: 19px; color: var(--ash); line-height: 1.9; margin-bottom: 64px; max-width: 560px; margin-left: auto; margin-right: auto; }
+  .begin-cta {
+    display: inline-block; padding: 20px 56px;
+    border: 1px solid var(--gold); color: var(--ink);
+    text-decoration: none; font-family: 'Tenor Sans', sans-serif;
+    font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase;
+    transition: all 0.4s; position: relative; overflow: hidden;
+  }
+  .begin-cta::before { content: ''; position: absolute; inset: 0; background: var(--gold); transform: translateX(-100%); transition: transform 0.4s ease; z-index: -1; }
+  .begin-cta:hover { color: var(--parchment); }
+  .begin-cta:hover::before { transform: translateX(0); }
+  .begin-note { margin-top: 40px; font-size: 14px; color: rgba(107,101,96,0.6); font-style: italic; }
+
+  footer { padding: 48px 60px; background: var(--deep); display: flex; justify-content: space-between; align-items: center; }
+  .footer-name { font-family: 'Tenor Sans', sans-serif; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(245,240,232,0.3); }
+  .footer-copy { font-family: 'Tenor Sans', sans-serif; font-size: 10px; letter-spacing: 0.1em; color: rgba(245,240,232,0.2); }
+
+
+  /* ── RELATIONSHIP SECTION ── */
+  .rel-section {
+    background: var(--deep);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* top divider — a thin gold rule with centred label */
+  .rel-divider {
+    text-align: center;
+    padding: 80px 60px 0;
+    position: relative;
+    z-index: 2;
+  }
+  .rel-divider::before {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 80px;
+    background: linear-gradient(to bottom, transparent, var(--gold));
+    margin: 0 auto 32px;
+  }
+  .rel-tag {
+    display: inline-block;
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(184,146,74,0.3);
+    padding: 10px 24px;
+    margin-bottom: 0;
+  }
+
+  /* radial glow behind the heading */
+  .rel-section::before {
+    content: '';
+    position: absolute;
+    top: 40%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 900px; height: 900px;
+    background: radial-gradient(circle, rgba(184,146,74,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .rel-hero {
+    padding: 80px 60px 120px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .rel-heading {
+    font-size: clamp(40px, 5vw, 68px);
+    font-weight: 300;
+    line-height: 1.08;
+    color: var(--parchment);
+  }
+  .rel-heading em {
+    font-style: italic;
+    color: var(--gold-light);
+    display: block;
+  }
+
+  .rel-intro-col {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .rel-intro {
+    font-size: 19px;
+    color: rgba(245,240,232,0.65);
+    line-height: 1.9;
+  }
+  .rel-intro strong {
+    color: var(--parchment);
+    font-weight: 400;
+  }
+
+  /* The two core truths */
+  .rel-truths {
+    padding: 0 60px 100px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: rgba(184,146,74,0.15);
+    position: relative;
+    z-index: 2;
+  }
+  .rel-truth-card {
+    background: var(--deep);
+    padding: 64px 56px;
+    transition: background 0.4s;
+  }
+  .rel-truth-card:hover { background: rgba(184,146,74,0.04); }
+  .rel-truth-icon {
+    font-size: 32px;
+    margin-bottom: 28px;
+    opacity: 0.6;
+  }
+  .rel-truth-title {
+    font-size: clamp(20px, 2.2vw, 28px);
+    font-weight: 400;
+    color: var(--parchment);
+    line-height: 1.25;
+    margin-bottom: 20px;
+  }
+  .rel-truth-title em { font-style: italic; color: var(--gold-light); }
+  .rel-truth-body {
+    font-size: 16px;
+    color: rgba(245,240,232,0.55);
+    line-height: 1.9;
+  }
+
+  /* What changes */
+  .rel-change {
+    padding: 100px 60px;
+    position: relative;
+    z-index: 2;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .rel-change-heading {
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--parchment);
+    margin-bottom: 72px;
+  }
+  .rel-change-heading em { font-style: italic; color: var(--gold-light); }
+
+  .rel-change-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 48px;
+  }
+  .rel-change-item {
+    border-top: 1px solid rgba(184,146,74,0.25);
+    padding-top: 36px;
+  }
+  .rel-change-num {
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .rel-change-title {
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--parchment);
+    line-height: 1.3;
+    margin-bottom: 14px;
+  }
+  .rel-change-body {
+    font-size: 15px;
+    color: rgba(245,240,232,0.5);
+    line-height: 1.85;
+  }
+
+  /* Questions for this audience */
+  .rel-questions {
+    padding: 0 60px 80px;
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .rel-q-intro {
+    font-size: clamp(20px, 2.5vw, 30px);
+    font-style: italic;
+    color: rgba(245,240,232,0.45);
+    line-height: 1.6;
+    margin-bottom: 56px;
+    text-align: center;
+  }
+  .rel-q-list { list-style: none; }
+  .rel-q-item {
+    border-top: 1px solid rgba(184,146,74,0.15);
+    padding: 28px 0;
+    font-size: clamp(16px, 1.8vw, 21px);
+    color: rgba(245,240,232,0.5);
+    font-style: italic;
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 20px;
+    align-items: center;
+    transition: color 0.3s;
+  }
+  .rel-q-item:last-child { border-bottom: 1px solid rgba(184,146,74,0.15); }
+  .rel-q-item:hover { color: var(--parchment); }
+  .rel-q-dash { font-family: 'Tenor Sans', sans-serif; font-size: 10px; color: var(--gold); opacity: 0.5; }
+
+  /* bottom connector line */
+  .rel-bottom-rule {
+    text-align: center;
+    padding: 60px 60px 80px;
+    position: relative;
+    z-index: 2;
+  }
+  .rel-bottom-rule::after {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 80px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    margin: 32px auto 0;
+  }
+  .rel-bottom-note {
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.3);
+  }
+
+  /* mobile */
+  @media (max-width: 900px) {
+    .rel-hero { grid-template-columns: 1fr; padding: 60px 32px 80px; gap: 48px; }
+    .rel-truths { grid-template-columns: 1fr; padding: 0 32px 80px; }
+    .rel-change { padding: 80px 32px; }
+    .rel-change-grid { grid-template-columns: 1fr; gap: 32px; }
+    .rel-questions { padding: 0 32px 60px; }
+    .rel-divider { padding: 80px 32px 0; }
+    .rel-bottom-rule { padding: 40px 32px 60px; }
+  }
+
+  @keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes slideLine { 0%{left:-100%} 50%{left:100%} 100%{left:100%} }
+
+  .reveal { opacity:0; transform:translateY(32px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  @media (max-width: 900px) {
+    nav { padding: 24px 32px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { min-height: 70vh; }
+    .hero-right { padding: 80px 32px; }
+    .truth { grid-template-columns: 1fr; padding: 100px 32px; gap: 60px; }
+    .truth-left { position: static; }
+    .not-grid { grid-template-columns: 1fr; }
+    .not-section { padding: 100px 32px; }
+    .work-top { grid-template-columns: 1fr; gap: 40px; }
+    .phases { grid-template-columns: 1fr 1fr; }
+    .work-section { padding: 100px 32px; }
+    .for-items { grid-template-columns: 1fr; }
+    .for-item:nth-child(odd) { border-right: none; padding-right: 0; }
+    .for-item:nth-child(even) { padding-left: 0; }
+    .for-section { padding: 100px 32px; }
+    .gallery-label-row { padding: 60px 32px 32px; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .about-section { grid-template-columns: 1fr; padding: 100px 32px; gap: 60px; }
+    .how-step { grid-template-columns: 1fr; gap: 16px; }
+    .how-section { padding: 100px 32px; }
+    .questions-section { padding: 100px 32px; }
+    .testimonial-section { padding: 100px 32px; }
+    .begin-section { padding: 120px 32px; }
+    footer { flex-direction: column; gap: 16px; text-align: center; padding: 40px 32px; }
+    .atmosphere-caption { left: 32px; right: 32px; bottom: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-name">Jayashree Sukumaran</span>
+  <ul class="nav-links">
+    <li><a href="#work">The Work</a></li>
+    <li><a href="#relationships">Relationships</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#begin">Begin</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+
+  <!-- LEFT: full-bleed portrait image zone -->
+  <div class="hero-left">
+    <div class="img-zone" onclick="triggerUpload('hero-file')" style="position:absolute;inset:0;">
+      <input type="file" id="hero-file" accept="image/*" onchange="loadImage(this,'hero-preview','hero-left-div')">
+      <img class="img-preview" id="hero-preview" alt="">
+      <div class="img-placeholder">
+        <div class="upload-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        </div>
+        <span class="upload-label">Add portrait image</span>
+      </div>
+    </div>
+    <!-- Overlay gradient so text stays readable -->
+    <div class="hero-left-overlay"></div>
+    <!-- Text content, always on top -->
+    <div class="hero-left-content" id="hero-left-div">
+      <p class="hero-eyebrow">Transformation Work</p>
+      <h1 class="hero-title">
+        You have built<br>
+        <em>everything.</em><br>
+        And something<br>is missing.
+      </h1>
+      <div class="hero-line"></div>
+      <p class="hero-sub">This is the work of meeting what you have been too busy — or too afraid — to face.</p>
+    </div>
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </div>
+
+  <!-- RIGHT: quote panel -->
+  <div class="hero-right">
+    <p class="hero-quote">
+      "The questions you haven't let yourself ask are the ones that hold everything you're looking for."
+    </p>
+    <p class="hero-quote-attr">— The work begins here</p>
+  </div>
+
+</section>
+
+<!-- TRUTH -->
+<section class="truth" id="work">
+  <div class="truth-left">
+    <p class="section-label">What is actually happening</p>
+    <h2 class="truth-heading">
+      The high performers<br>
+      no one is<br>
+      <em>actually helping.</em>
+    </h2>
+    <p class="truth-body">You are competent at everything expected of you. You have the credentials, the track record, the position. And underneath all of it — a question you can't shake. A hollowness you can't explain. A life that looks right from the outside and feels wrong from the inside.</p>
+    <p class="truth-body">Most coaching works on the surface. This doesn't.</p>
+  </div>
+  <div class="truth-right">
+    <div class="truth-card reveal">
+      <p class="truth-card-num">01</p>
+      <h3 class="truth-card-title">The achievement trap</h3>
+      <p class="truth-card-text">You have optimised for success your entire life. Now success is here and the feeling you expected hasn't arrived. This is not a problem to be solved with more achievement. It is an invitation to examine what you were actually seeking.</p>
+    </div>
+    <div class="truth-card reveal reveal-delay-1">
+      <p class="truth-card-num">02</p>
+      <h3 class="truth-card-title">The identity crisis beneath the title</h3>
+      <p class="truth-card-text">Strip away the role, the firm, the function — and who are you? Most high-functioning people have never seriously sat with this question. They have been too busy becoming someone to ask who that someone actually is.</p>
+    </div>
+    <div class="truth-card reveal reveal-delay-2">
+      <p class="truth-card-num">03</p>
+      <h3 class="truth-card-title">The crossroads no one sees</h3>
+      <p class="truth-card-text">Something has to change. You feel it. But the gap between feeling it and knowing what — and then actually moving — is where most people stay stuck for years. Not from lack of intelligence. From lack of the right accompaniment.</p>
+    </div>
+    <div class="truth-card reveal reveal-delay-3">
+      <p class="truth-card-num">04</p>
+      <h3 class="truth-card-title">The inner life that has gone unexplored</h3>
+      <p class="truth-card-text">You are extraordinarily capable in the world. But inside — there is a whole terrain you have never properly entered. Not because you lack depth. Because no one created the conditions for you to go there safely and honestly.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT THIS IS NOT -->
+<section class="not-section">
+  <div class="not-inner">
+    <p class="not-label">Clarity</p>
+    <h2 class="not-heading">
+      This is not<br>
+      <em>another coaching programme.</em>
+    </h2>
+    <div class="not-grid">
+      <div class="not-item reveal"><p class="not-x">Not this</p><p class="not-item-text">Frameworks and models applied to your behaviour</p></div>
+      <div class="not-item reveal reveal-delay-1"><p class="not-x">Not this</p><p class="not-item-text">Goal-setting and accountability structures</p></div>
+      <div class="not-item reveal reveal-delay-2"><p class="not-x">Not this</p><p class="not-item-text">Competency development and performance metrics</p></div>
+      <div class="not-item reveal reveal-delay-3"><p class="not-x">Not this</p><p class="not-item-text">Positive reframing of what is genuinely difficult</p></div>
+      <div class="not-item reveal reveal-delay-4"><p class="not-x">Not this</p><p class="not-item-text">Strategies for managing an inner life you haven't yet met</p></div>
+      <div class="not-item reveal"><p class="not-x">Not this</p><p class="not-item-text">Comfortable conversations that leave the real thing untouched</p></div>
+    </div>
+    <p class="not-instead reveal">Instead: direct encounter with the questions that actually matter, held in complete honesty, with someone who will not let you bypass what you came to face.</p>
+  </div>
+</section>
+
+<!-- THE WORK -->
+<section class="work-section">
+  <div class="work-inner">
+    <div class="work-top">
+      <div>
+        <p class="section-label reveal">How the work moves</p>
+        <h2 class="work-heading reveal">Four movements.<br><em>No shortcuts.</em></h2>
+      </div>
+      <p class="work-intro reveal">The work follows a natural progression — not a formula. Each person's movement through these phases is their own. What doesn't change is the commitment to staying with what is real rather than retreating into what is comfortable.</p>
+    </div>
+    <div class="phases">
+      <div class="phase reveal">
+        <div class="phase-num">01</div>
+        <h3 class="phase-title">Connection with Self</h3>
+        <p class="phase-text">Before any question can be answered, you must be able to hear it. This phase is about establishing real contact with your actual inner experience — not the managed version, not the performed version.</p>
+      </div>
+      <div class="phase reveal reveal-delay-1">
+        <div class="phase-num">02</div>
+        <h3 class="phase-title">The Toughest Questions</h3>
+        <p class="phase-text">Not the questions you have already answered. The ones you have been circling for years without landing. Who am I beneath this identity? What do I actually want? These are asked directly, without softening.</p>
+      </div>
+      <div class="phase reveal reveal-delay-2">
+        <div class="phase-num">03</div>
+        <h3 class="phase-title">Sitting with the Answers</h3>
+        <p class="phase-text">What arrives when you stop bypassing is rarely comfortable. This phase is about learning to remain present with what is true — without immediately fixing it, reframing it, or spiritualising it away.</p>
+      </div>
+      <div class="phase reveal reveal-delay-3">
+        <div class="phase-num">04</div>
+        <h3 class="phase-title">Moving to Resolution</h3>
+        <p class="phase-text">Resolution is the capacity to live with full honesty — present, available, genuinely yourself — within the actual conditions of your life. This is what changes from the inside out rather than the outside in.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ATMOSPHERE STRIP: wide landscape/mood image -->
+<div class="atmosphere-strip">
+  <div class="img-zone" onclick="triggerUpload('atm-file')" style="width:100%;height:100%;">
+    <input type="file" id="atm-file" accept="image/*" onchange="loadImage(this,'atm-preview','atm-zone')">
+    <img class="img-preview" id="atm-preview" alt="">
+    <div class="img-placeholder" id="atm-zone">
+      <div class="upload-icon">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      </div>
+      <span class="upload-label">Add atmosphere image — landscape, nature, space</span>
+    </div>
+  </div>
+  <div class="atmosphere-overlay"></div>
+  <div class="atmosphere-caption">
+    <p>"The interior life has its own geography. Most people have never been shown the map."</p>
+  </div>
+</div>
+
+<!-- WHO THIS IS FOR -->
+<section class="for-section">
+  <div class="for-inner">
+    <h2 class="for-heading reveal">You might be ready for this<br><em>if you recognise yourself here.</em></h2>
+    <div class="for-items">
+      <div class="for-item reveal">
+        <div class="for-dot"></div>
+        <div class="for-text"><strong>The leader who has stopped believing the story</strong><span>You deliver the vision, hold the team, make the decisions. And privately — you are not sure any of it is pointing toward what you actually care about.</span></div>
+      </div>
+      <div class="for-item reveal reveal-delay-1">
+        <div class="for-dot"></div>
+        <div class="for-text"><strong>The person at a crossroads they can't name</strong><span>Something needs to change. You feel it constantly. But you cannot yet articulate what — and every attempt to reason your way to clarity leaves you back where you started.</span></div>
+      </div>
+      <div class="for-item reveal reveal-delay-2">
+        <div class="for-dot"></div>
+        <div class="for-text"><strong>The high-achiever whose inner life is a stranger</strong><span>You have extraordinary capacity in the world. Inside is another matter. You have never properly made contact with your own depths — and something is beginning to insist that you do.</span></div>
+      </div>
+      <div class="for-item reveal reveal-delay-3">
+        <div class="for-dot"></div>
+        <div class="for-text"><strong>The one who needs someone who speaks both worlds</strong><span>You want depth, but you don't want to leave your intelligence at the door. You are looking for someone who can hold the professional and the profound without collapsing one into the other.</span></div>
+      </div>
+      <div class="for-item reveal">
+        <div class="for-dot"></div>
+        <div class="for-text"><strong>The person done with bypassing</strong><span>You have tried the frameworks. You have done the programmes. You know there is something real to face and you are ready — finally — to face it with someone who won't let you avoid it.</span></div>
+      </div>
+      <div class="for-item reveal reveal-delay-1">
+        <div class="for-dot"></div>
+        <div class="for-text"><strong>The one whose success has become its own kind of trap</strong><span>Everything you built was meant to bring you here. Now you are here and the feeling you expected is absent. This is not failure. This is the real work finally becoming possible.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY: three images side by side -->
+<section class="gallery-section">
+  <div class="gallery-label-row">
+    <p class="section-label" style="margin-bottom:0;">Images</p>
+    <span class="gallery-hint">Click each to upload</span>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-cell">
+      <div class="img-zone" onclick="triggerUpload('g1-file')" style="position:absolute;inset:0;">
+        <input type="file" id="g1-file" accept="image/*" onchange="loadImage(this,'g1-preview','g1-zone')">
+        <img class="img-preview" id="g1-preview" alt="">
+        <div class="img-placeholder" id="g1-zone">
+          <div class="upload-icon"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></div>
+          <span class="upload-label">Image 1</span>
+        </div>
+      </div>
+    </div>
+    <div class="gallery-cell">
+      <div class="img-zone" onclick="triggerUpload('g2-file')" style="position:absolute;inset:0;">
+        <input type="file" id="g2-file" accept="image/*" onchange="loadImage(this,'g2-preview','g2-zone')">
+        <img class="img-preview" id="g2-preview" alt="">
+        <div class="img-placeholder" id="g2-zone">
+          <div class="upload-icon"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></div>
+          <span class="upload-label">Image 2</span>
+        </div>
+      </div>
+    </div>
+    <div class="gallery-cell">
+      <div class="img-zone" onclick="triggerUpload('g3-file')" style="position:absolute;inset:0;">
+        <input type="file" id="g3-file" accept="image/*" onchange="loadImage(this,'g3-preview','g3-zone')">
+        <img class="img-preview" id="g3-preview" alt="">
+        <div class="img-placeholder" id="g3-zone">
+          <div class="upload-icon"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></div>
+          <span class="upload-label">Image 3</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════
+     RELATIONSHIPS & DEEP CONNECTION — second audience
+     ════════════════════════════════════════════════ -->
+<section class="rel-section" id="relationships">
+
+  <!-- Divider: visual separator from the section above -->
+  <div class="rel-divider">
+    <span class="rel-tag">A second offering</span>
+  </div>
+
+  <!-- Hero heading -->
+  <div class="rel-hero">
+    <h2 class="rel-heading reveal">
+      You want something<br>
+      <em>real.</em><br>
+      You just don't know<br>how to get there.
+    </h2>
+    <div class="rel-intro-col">
+      <p class="rel-intro reveal">You feel the pull toward real connection. Toward a relationship that goes somewhere — that actually <strong>means something.</strong> And yet every time you get close, something happens. You pull back. Or you push too hard. Or you choose the one who keeps you at a distance.</p>
+      <p class="rel-intro reveal">This is not a dating strategy problem. It is not a communication problem. It is a <strong>self-knowledge problem.</strong> And the only way through it is inward.</p>
+    </div>
+  </div>
+
+  <!-- Two core truths -->
+  <div class="rel-truths">
+    <div class="rel-truth-card reveal">
+      <div class="rel-truth-icon">⚡</div>
+      <h3 class="rel-truth-title">You are confusing<br><em>intensity with depth.</em></h3>
+      <p class="rel-truth-body">The rush. The chemistry. The person who makes you feel everything immediately. This is real — but it is not the same as depth. Depth is built from genuine knowing. From being seen, not just desired. From staying present when the intensity fades and discovering what remains. Most people have never learned the difference. They keep chasing the feeling and wondering why nothing lasts.</p>
+    </div>
+    <div class="rel-truth-card reveal reveal-delay-1">
+      <div class="rel-truth-icon">🪞</div>
+      <h3 class="rel-truth-title">You are afraid of<br><em>real intimacy.</em></h3>
+      <p class="rel-truth-body">Not closeness. Not attraction. Intimacy — the actual experience of being fully known by another person and staying present for it rather than finding a reason to leave. This requires something most people have never been taught: the capacity to remain in contact with your own inner experience even when another person is right there, close, seeing you. That capacity is learnable. But it begins with yourself.</p>
+    </div>
+  </div>
+
+  <!-- What changes through the work -->
+  <div class="rel-change">
+    <h2 class="rel-change-heading reveal">
+      What becomes possible<br>
+      when you do <em>this work.</em>
+    </h2>
+    <div class="rel-change-grid">
+      <div class="rel-change-item reveal">
+        <p class="rel-change-num">01</p>
+        <h3 class="rel-change-title">You stop choosing people who can't meet you</h3>
+        <p class="rel-change-body">Not because you decided to — because you understand why you were choosing them. The pattern doesn't disappear through willpower. It dissolves through genuine self-knowledge.</p>
+      </div>
+      <div class="rel-change-item reveal reveal-delay-1">
+        <p class="rel-change-num">02</p>
+        <h3 class="rel-change-title">You can stay present when it matters</h3>
+        <p class="rel-change-body">The moment of real closeness — when someone is actually seeing you — stops being the moment you shut down, deflect, or create distance. You learn to remain. That changes everything.</p>
+      </div>
+      <div class="rel-change-item reveal reveal-delay-2">
+        <p class="rel-change-num">03</p>
+        <h3 class="rel-change-title">You know what you actually need</h3>
+        <p class="rel-change-body">Not what you think you should want. Not what looks good. What you — specifically — need from another person to feel genuinely connected. This clarity changes who you attract and what you build.</p>
+      </div>
+      <div class="rel-change-item reveal reveal-delay-3">
+        <p class="rel-change-num">04</p>
+        <h3 class="rel-change-title">You learn to ask for what you need</h3>
+        <p class="rel-change-body">Without performing. Without testing. Without waiting to see if the other person figures it out. Direct, honest expression of your actual inner world — this is the foundation every real relationship is built on.</p>
+      </div>
+      <div class="rel-change-item reveal">
+        <p class="rel-change-num">05</p>
+        <h3 class="rel-change-title">You stop performing in relationships</h3>
+        <p class="rel-change-body">The version of yourself you show early on — carefully curated, strategically revealed — gives way to someone more genuinely yourself. Relationships that can hold the real version become possible. The ones that couldn't fall away naturally.</p>
+      </div>
+      <div class="rel-change-item reveal reveal-delay-1">
+        <p class="rel-change-num">06</p>
+        <h3 class="rel-change-title">You understand what love actually requires</h3>
+        <p class="rel-change-body">Not grand gestures or perfect compatibility. Presence. Honesty. The willingness to be uncomfortable and stay anyway. These are capacities — they can be developed. But only if you're willing to begin with yourself.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Questions for this audience -->
+  <div class="rel-questions">
+    <p class="rel-q-intro reveal">The questions underneath the relationships that aren't working.</p>
+    <ul class="rel-q-list">
+      <li class="rel-q-item reveal"><span class="rel-q-dash">—</span><span>Why do I keep choosing people who are unavailable — emotionally or literally?</span></li>
+      <li class="rel-q-item reveal reveal-delay-1"><span class="rel-q-dash">—</span><span>Why does closeness make me want to pull away?</span></li>
+      <li class="rel-q-item reveal reveal-delay-2"><span class="rel-q-dash">—</span><span>What am I actually looking for in another person — and do I know?</span></li>
+      <li class="rel-q-item reveal reveal-delay-3"><span class="rel-q-dash">—</span><span>Why does intensity feel like love, and why does calm feel like boredom?</span></li>
+      <li class="rel-q-item reveal"><span class="rel-q-dash">—</span><span>What would it feel like to be fully known by someone — and not run?</span></li>
+      <li class="rel-q-item reveal reveal-delay-1"><span class="rel-q-dash">—</span><span>Am I looking for connection — or am I looking for someone to complete what's missing in me?</span></li>
+    </ul>
+  </div>
+
+  <div class="rel-bottom-rule">
+    <p class="rel-bottom-note">The work for this is the same as the work for everything else — it begins with you.</p>
+  </div>
+
+</section>
+
+<!-- THE QUESTIONS -->
+<section class="questions-section">
+  <div class="questions-inner">
+    <p class="q-label reveal">The questions that matter</p>
+    <h2 class="q-heading reveal">The ones you haven't let yourself<br>sit with. Until now.</h2>
+    <ul class="questions-list">
+      <li class="question-item reveal"><span class="q-mark">—</span><span>Who am I when I am not being useful to anyone?</span></li>
+      <li class="question-item reveal reveal-delay-1"><span class="q-mark">—</span><span>What have I been performing that I no longer believe?</span></li>
+      <li class="question-item reveal reveal-delay-2"><span class="q-mark">—</span><span>What do I actually want — beneath what I am supposed to want?</span></li>
+      <li class="question-item reveal reveal-delay-3"><span class="q-mark">—</span><span>What am I most afraid is true about myself?</span></li>
+      <li class="question-item reveal"><span class="q-mark">—</span><span>If nothing external changed, could I be at peace with my own company?</span></li>
+      <li class="question-item reveal reveal-delay-1"><span class="q-mark">—</span><span>What have I been waiting for permission to become?</span></li>
+      <li class="question-item reveal reveal-delay-2"><span class="q-mark">—</span><span>What would I do differently if I stopped optimising for others' approval?</span></li>
+      <li class="question-item reveal reveal-delay-3"><span class="q-mark">—</span><span>What is the life I haven't let myself want?</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <!-- Portrait upload zone -->
+  <div class="about-portrait-wrap">
+    <div class="about-frame">
+      <div class="img-zone" onclick="triggerUpload('portrait-file')" style="position:absolute;inset:0;">
+        <input type="file" id="portrait-file" accept="image/*" onchange="loadImage(this,'portrait-preview','portrait-zone')">
+        <img class="img-preview" id="portrait-preview" alt="">
+        <div class="img-placeholder" id="portrait-zone">
+          <div class="upload-icon"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></div>
+          <span class="upload-label">Add your portrait</span>
+        </div>
+      </div>
+      <div class="about-frame-quote">
+        <p>"The depth you bring to the people you work with is built on terrain you have actually crossed yourself."</p>
+      </div>
+    </div>
+    <div class="about-corner"></div>
+    <div class="about-corner-bl"></div>
+  </div>
+
+  <div class="about-right">
+    <p class="section-label reveal">Jayashree Sukumaran</p>
+    <h2 class="about-heading reveal">Two decades at the intersection<br>of <em>power and the interior life.</em></h2>
+    <p class="about-body reveal">I have spent twenty years inside private equity — working with senior leaders at the highest levels of professional pressure. I know the particular loneliness of the capable. I know what it costs to be the person who holds everything together while quietly wondering whether any of it is pointing toward what you actually care about.</p>
+    <p class="about-body reveal">What I bring is not a methodology. It is <strong>direct, honest presence</strong> — and a willingness to ask the questions that the professional context has made it unsafe to ask. I speak the language of high performance. And I know what lies beneath it.</p>
+    <p class="about-body reveal">My own journey through profound interior transformation — through the questions that would not leave, through the dissolution of what I thought I was, toward something more genuinely myself — is the ground from which this work is offered. Not theory. Lived.</p>
+    <div class="about-credentials reveal">
+      <span class="credential">Two decades in executive coaching, private equity</span>
+      <span class="credential">Grounded in Shaiva philosophy and contemplative practice</span>
+      <span class="credential">Working with leaders at the level of identity and meaning</span>
+      <span class="credential">Individual deep-work engagements only</span>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section">
+  <div class="how-inner">
+    <p class="section-label reveal">The container</p>
+    <h2 class="how-heading reveal">What working together<br><em>actually looks like.</em></h2>
+    <div class="how-steps">
+      <div class="how-step reveal">
+        <span class="step-num">Step 01</span>
+        <h3 class="step-title">A genuine conversation first</h3>
+        <p class="step-body">Before any engagement begins, we speak. Not a discovery call. An actual conversation — to establish whether there is genuine resonance and whether this work is right for where you are. I do not take on work that isn't genuinely matched. Neither should you.</p>
+      </div>
+      <div class="how-step reveal">
+        <span class="step-num">Step 02</span>
+        <h3 class="step-title">Deep one-on-one engagement</h3>
+        <p class="step-body">The work happens in sustained, unhurried conversations — held with complete confidentiality and without agenda beyond what is genuinely present for you. Sessions follow what is real. Frequency and duration are established together based on what the work requires.</p>
+      </div>
+      <div class="how-step reveal">
+        <span class="step-num">Step 03</span>
+        <h3 class="step-title">Presence between sessions</h3>
+        <p class="step-body">The most significant work often happens in the space between conversations. I am available between sessions for what genuinely arises. This is not a transactional engagement. It is an accompaniment.</p>
+      </div>
+      <div class="how-step reveal">
+        <span class="step-num">Step 04</span>
+        <h3 class="step-title">No fixed timeline</h3>
+        <p class="step-body">Real transformation does not follow a schedule. The work continues for as long as it is genuinely serving the person. And ends when it has done what it came to do.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial-section">
+  <div class="testimonial-inner">
+    <div class="t-mark">"</div>
+    <p class="t-quote reveal">She asked the question I had been carefully avoiding for three years. Not unkindly. Just — directly. And then she waited. That waiting was the most important thing anyone had done for me professionally.</p>
+    <p class="t-attr reveal">Senior Partner, Private Equity — London</p>
+  </div>
+</section>
+
+<!-- BEGIN -->
+<section class="begin-section" id="begin">
+  <div class="begin-inner">
+    <p class="begin-label reveal">Begin</p>
+    <h2 class="begin-heading reveal">If something in this<br><em>landed for you.</em></h2>
+    <p class="begin-body reveal">You don't need to have clarity about what you're looking for. Most people who do this work don't — not at the beginning. What you need is a sense that something real needs to be addressed, and a willingness to address it honestly. That is enough to begin.</p>
+    <a href="mailto:hello@jayashreesukumaran.com" class="begin-cta reveal">Begin the conversation</a>
+    <p class="begin-note reveal">Individual engagements only. Limited availability.</p>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-name">Jayashree Sukumaran</span>
+  <span class="footer-copy">Transformation Work — Deep Individual Engagements</span>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08, rootMargin: '0px 0px -50px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Trigger hidden file input
+  function triggerUpload(inputId) {
+    document.getElementById(inputId).click();
+  }
+
+  // Load image into preview and mark zone as having image
+  function loadImage(input, previewId, zoneId) {
+    const file = input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const img = document.getElementById(previewId);
+      img.src = e.target.result;
+      img.onload = function() {
+        img.classList.add('loaded');
+        // Mark parent img-zone as having an image
+        const zone = img.closest('.img-zone');
+        if (zone) zone.classList.add('has-image');
+      };
+    };
+    reader.readAsDataURL(file);
+  }
+</script>
+</body>
+</html>
